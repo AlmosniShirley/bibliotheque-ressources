@@ -113,7 +113,7 @@
       if (etat.cat && r.categorie !== etat.cat) return false;
       if (etat.type && r.type !== etat.type) return false;
       if (!mots.length) return true;
-      var texte = norm([r.titre, r.description, r.auteur, catDe(r.categorie).nom, r.type, r.payant ? "payant" : "gratuit", (r.tags || []).join(" ")].join(" "));
+      var texte = norm([r.titre, r.description, r.auteur, catDe(r.categorie).nom, r.type, r.payant && !/gratuit/i.test(r.prix || "") ? "payant" : "gratuit", (r.tags || []).join(" ")].join(" "));
       return mots.every(function (m) { return texte.indexOf(m) >= 0; });
     });
     liste.sort(function (a, b) {
@@ -166,7 +166,7 @@
     var boutons;
     if (payant) {
       boutons = r.achat
-        ? '<a class="btn" href="' + esc(r.achat) + '" target="_blank" rel="noopener">Acheter' + (r.prix ? " · " + esc(r.prix) : "") + "</a>"
+        ? '<a class="btn" href="' + esc(r.achat) + '" target="_blank" rel="noopener">' + (/gratuit/i.test(r.prix || "") ? "Télécharger gratuitement" : "Acheter" + (r.prix ? " · " + esc(r.prix) : "")) + "</a>"
         : '<span class="btn off" aria-disabled="true">Bientôt en vente</span>';
       if (r.extrait && image) boutons += '<button type="button" class="btn ghost" data-voir="' + r._id + '">Voir l\'extrait</button>';
       else if (r.extrait) boutons += '<a class="btn ghost" href="' + esc(r.extrait) + '" target="_blank" rel="noopener">Lire l\'extrait</a>';
@@ -182,7 +182,7 @@
     }
 
     var pastille = payant
-      ? '<span class="prix-pastille">' + (r.prix ? esc(r.prix) : "Bientôt") + "</span>"
+      ? '<span class="prix-pastille' + (/gratuit/i.test(r.prix || "") ? " gratuit" : "") + '">' + (r.prix ? esc(r.prix) : "Bientôt") + "</span>"
       : '<span class="prix-pastille gratuit">Gratuit</span>';
     vignette = vignette.replace(/<\/(button|a)>$/, pastille + "</$1>");
 
