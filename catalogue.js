@@ -100,6 +100,21 @@ window.BIBLIOTHEQUE = {
 
 window.RESSOURCES = [
   {
+    titre: "La Factory du recrutement : recruter sans ralentir",
+    description:
+      "Une méthode de terrain pour faire entrer les bonnes personnes sans baisser la barre : la méthode BUILD RH en cinq temps, 12 questions avant d'ouvrir un poste, un parcours en 11 étapes, 6 points de contrôle contre les décisions « au feeling », la place de l'IA, les indicateurs utiles et une feuille de route de 30 jours à 12 mois.",
+    categorie: "rh",
+    type: "livre blanc",
+    payant: true,
+    prix: "5 €",
+    achat: "https://payhip.com/b/gX8ju",
+    extrait: "documents/extraits/factory-du-recrutement-extrait.pdf",
+    apercu: "documents/apercus/factory-du-recrutement.jpg",
+    tags: ["recrutement", "stratégie des talents", "méthode", "process", "IA", "indicateurs", "COMEX"],
+    date: "2026-12-07",
+    auteur: "BUILD RH · Livre blanc — 12 pages",
+  },
+  {
     titre: "Design organisationnel à l'ère de l'IA",
     description:
       "Livre blanc pour construire les nouveaux rôles, la frontière humain–machine et les mécanismes de confiance : métiers qui se transforment, nouveaux rôles (AI Product Manager, Context Engineer, AgentOps, AI Governance Lead…), passage de l'organigramme au work chart, gouvernance, formation, rémunération et feuille de route 90 jours.",
