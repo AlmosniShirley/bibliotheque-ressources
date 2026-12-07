@@ -106,7 +106,7 @@ window.RESSOURCES = [
     categorie: "rh",
     type: "livre blanc",
     payant: true,
-    prix: "5 €",
+    prix: "Gratuit",
     achat: "https://payhip.com/b/gX8ju",
     extrait: "documents/extraits/factory-du-recrutement-extrait.pdf",
     apercu: "documents/apercus/factory-du-recrutement.jpg",
